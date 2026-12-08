@@ -1,18 +1,14 @@
-# Integration Guide
+# Wi-Fi Integration
 
-## Driver and Firmware Overview
+## Wi-Fi Software Stack
 
-Intel® Wi-Fi is natively supported in Linux. Intel upstreams the Wi-Fi driver kernel source tree to kernel.org., making it easy for customers to enable Intel® Wi-Fi. Intel also maintains an upstream backport driver to kernel.org. This approach benefits customers who require support for newer driver features on older kernel versions. This section provides guidance on how to integrate the Intel® Wi-Fi backport driver.
+The Wi-Fi backport driver supports multiple kernel versions and is validated against recent long-term-support kernels. The following diagram shows the primary Linux components used for Intel® Wi-Fi integration.
 
-## Software Stack for the Backport Driver
+![Wi-Fi software stack](../assets/images/software-stack-diagram.png)
 
-The backport driver can be compatible with multiple kernel versions and tested against recent long-term kernel versions. In the following diagram, it shows the components that can be used in Linux.
+### Wi-Fi Tool and Daemon Components
 
-![Software stack for backport driver](../assets/images/software-stack-diagram.png)
-
-### User-Space Tool and Daemon Components
-
-These components include the wireless tool (iw tool), client daemon (wpa_supplicant) and AP daemon (hostapd). These components are not maintained by Intel and fully leverage components from the open-source community.
+These components include the `iw` wireless configuration tool, the `wpa_supplicant` client daemon, and the `hostapd` access-point daemon. These open-source components are not maintained by Intel. Refer to the following open-source community websites for details:
 
 | Name | Purpose | Open-Source Community Website |
 |------|---------|-------------------------------|
@@ -20,13 +16,13 @@ These components include the wireless tool (iw tool), client daemon (wpa_supplic
 | hostapd | Daemon for controlling Wi-Fi in soft access point mode | [Documentation](https://wireless.docs.kernel.org/en/latest/en/users/documentation/hostapd.html) |
 | iw tool | Tool for query and control Wi-Fi settings | [Documentation](https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html) |
 
-### Intel Driver Components
+### Intel Wi-Fi Driver Components
 
-These components include the Wi-Fi frameworks — `mac80211.ko` and `cfg80211.ko`, backport driver abstraction layer — `compat.ko`, and Intel driver implementation — `iwlwifi.ko`, `iwlmld.ko` and `iwlmvm.ko`.
+The driver components include the Linux wireless framework modules (`mac80211.ko` and `cfg80211.ko`), the backport compatibility layer (`compat.ko`), and the Intel driver modules (`iwlwifi.ko`, `iwlmld.ko`, and `iwlmvm.ko`).
 
-### Intel® Firmware Components
+### Intel Wi-Fi Firmware Components
 
-These components include the Wi-Fi firmware — `*.ucode` and regulatory support file `*.pnvm`.
+The firmware components include Wi-Fi firmware files (`*.ucode`) and platform and regulatory configuration files (`*.pnvm`).
 
 ## Intel® Wi-Fi Integration
 
@@ -36,9 +32,9 @@ This section describes the recommended workflow for enabling and integrating Int
 
 ### Hardware Integration Phase
 
-In this phase, the firmware of your platform will do the PCIe bus scan. The PCIe root complex (RC) will read both PCIe Vendor ID and PCIe Device ID from the Configuration Space Header and configuration space body. This will allow the PCIe link between the host and the Intel® Wi-Fi endpoint to be configured properly. This phase does not involve the Intel® Wi-Fi firmware or drivers, and is entirely managed by the platform PCIe host controller.
+During this phase, the platform firmware scans the PCIe bus. The PCIe root complex (RC) reads the vendor ID and device ID from the device configuration space and establishes the PCIe link between the host and the Intel® Wi-Fi endpoint. This phase does not involve the Intel® Wi-Fi driver or firmware; it is managed by the platform PCIe host controller.
 
-Use the following Linux command to verify that the module is detected and enumerated correctly:
+Run the following command to verify that the module is detected and enumerated correctly:
 
 ```bash
 lspci
@@ -52,11 +48,11 @@ The following is an example output:
 
 ![PCIe detection output](../assets/images/pcie-detection-output.png)
 
-- `6e:00.0` — This is the BDF (Bus, Device, Function) node of your PCIe bus.
-- `8086` — This is Intel's PCI Vendor ID.
-- `2725` — This is the Device ID of Intel® Wi-Fi that you use. The example 0x2725 is the Device ID of AX210.
+- `6e:00.0` — The PCIe bus, device, and function (BDF) address.
+- `8086` — Intel's PCI vendor ID.
+- `2725` — The device ID of the installed Intel® Wi-Fi module. In this example, device ID 0x2725 identifies an Intel® Wi-Fi 6E AX210 module.
 
-Refer to this table for the Intel discrete Wi-Fi Device ID:
+The following table lists the device IDs for the supported Intel® discrete Wi-Fi modules:
 
 | Wi-Fi Device | Device ID |
 |-------------|-----------|
@@ -69,22 +65,13 @@ This phase describes how to integrate Intel® Wi-Fi software components—includ
 
 The Intel® Wi-Fi backport driver is a self-contained, out-of-tree kernel module package. It includes its own compatible `cfg80211` and `mac80211` wireless subsystem layers, allowing it to work independently of the kernel's built-in wireless stack. This makes it suitable for a wide range of kernel versions and vendor-customized kernels. The driver can be built either natively on the target platform or cross-compiled from an x86 host, depending on platform capability and development environment.
 
-## Build Methods
+#### Install Prerequisites
 
-Choose the build method that best fits your platform:
+Building the backport driver requires standard Linux kernel build tools, including a C compiler, `make`, `flex`, `bison`, `bc`, and the kernel header and cryptographic development libraries. Install these tools on the system that will perform the build: either the target platform for a native build or the x86 host for cross-compilation.
 
-| Method | Best For | Details |
-|--------|----------|---------|
-| [Native Build from Source](native-build.md) | Vendor-customized kernels | Build directly on the target platform |
-| [Cross-Compilation from Source](cross-compile.md) | Embedded/resource-limited targets | Build on x86 host, deploy to target |
+Cross-compilation also requires a toolchain for the target architecture.
 
-## Installing Prerequisites
-
-Building the backport driver requires standard Linux kernel build tools: a C compiler, `make`, `flex`, `bison`, `bc`, and kernel header/crypto development libraries. Ensure these tools are installed on the build system — either the target platform (for native builds) or the x86 host (for cross-compilation).
-
-For cross-compilation, a toolchain for the target architecture is also required.
-
-Here is an example command to install prerequisites in Ubuntu:
+For example, run the following commands to install the prerequisites on Ubuntu:
 
 ```bash
 sudo apt update
@@ -94,14 +81,15 @@ sudo apt install git build-essential bc flex bison libssl-dev libelf-dev
 For other distributions or building environments, install the equivalent packages using your platform's package manager.
 
 !!! note "Network Connectivity"
-    If apt commands or git clone operations fail with connection errors (e.g., timeouts, "Could not resolve host", or "Failed to connect"), make sure the machine is able to connect to the APT Server. In some network environments the proxy setting may be required. Contact the network administrator regarding proxy setup.
+    If an apt command or git clone operation fails because of a timeout, name-resolution error, or connection error, verify that the build system can reach the applicable package and source-code servers. Some network environments require proxy configuration; contact the network administrator for the required settings.
 
-## Wi-Fi Daemon and Tool Integration Phase
+#### Build Methods
 
-The components used in this phase are not provided or maintained by Intel. Refer to the following open-source community websites for details:
+Choose the build method that best fits your platform:
 
-| Name | Purpose | Open-Source Community Website |
-|------|---------|-------------------------------|
-| wpa_supplicant | Daemon for controlling Wi-Fi in STA mode | [Documentation](https://wireless.docs.kernel.org/en/latest/en/users/documentation/wpa_supplicant.html) |
-| hostapd | Daemon for controlling Wi-Fi in soft access point mode | [Documentation](https://wireless.docs.kernel.org/en/latest/en/users/documentation/hostapd.html) |
-| iw tool | Tool for query and control Wi-Fi settings | [Documentation](https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html) |
+| Method | Best For | Details |
+|--------|----------|---------|
+| [Native Build from Source](native-build.md) | Vendor-customized kernels | Build directly on the target platform |
+| [Cross-Compilation from Source](cross-compile.md) | Embedded/resource-limited targets | Build on x86 host, deploy to target |
+
+After building the driver, install the firmware as described in [Wi-Fi Firmware Installation](../firmware/installation.md).

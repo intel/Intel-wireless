@@ -1,6 +1,6 @@
 site_name: Intel Wireless
 site_url: https://intel.github.io/Intel-wireless/
-site_description: Integration guides for Intel Wi-Fi on non-x86 platforms
+site_description: Integration guides for Intel Wi-Fi and Bluetooth on non-x86 platforms
 
 repo_url: https://github.com/intel/Intel-wireless
 repo_name: intel/Intel-wireless
@@ -65,16 +65,17 @@ plugins:
 # Left sidebar navigation tree
 nav:
   - Home: index.md
-  - Hardware Requirements: getting-started/hardware-requirements.md
-  - Integration Guide:
+  - Hardware Considerations: getting-started/hardware-requirements.md
+  - Wi-Fi Integration:
     - Overview: build/index.md
     - Native Build from Source: build/native-build.md
     - Cross-Compilation: build/cross-compile.md
-  - Firmware:
-    - Installation: firmware/installation.md
+    - Firmware Installation: firmware/installation.md
+  - Bluetooth Integration:
+    - Overview: bluetooth/index.md
+    - Software Integration: bluetooth/software-integration.md
   - Platform-Specific Guidance:
     - NVIDIA Jetson: platforms/jetson/index.md
-    - Canonical Ubuntu (DKMS): platforms/canonical-ubuntu.md
   - Wi-Fi Configuration: configuration/index.md
   - Releases:
     - Overview: releases/index.md

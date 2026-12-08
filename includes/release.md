@@ -6,7 +6,8 @@
   absolute paths (/releases/...) so they resolve from any page.
 
   New Core release (e.g. core24.80 -> core24.90):
-    1. Update the release name, branch and release-notes link in this file.
+    1. Update the release name, branch, release-notes link and Device Tree
+       binding link in this file.
     2. Add docs/releases/core<version>.md, using the previous page as a template.
     3. In docs/releases/index.md, add the new release as Latest and mark the
        previous one as Previous (also update Status on its release notes page).
@@ -35,3 +36,7 @@ git fetch origin
 git checkout release/core24.80
 git pull
 <!-- --8<-- [end:update] -->
+
+<!-- --8<-- [start:dt-binding] -->
+For the device tree method, refer to the [Intel® iwlwifi Device Tree binding](https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git/tree/drivers/net/wireless/intel/iwlwifi/dt-bindings/intel,iwlwifi.yaml?h=release/core24.80) (`intel,iwlwifi.yaml` in the core24.80 release) for the property names, data format, and examples.
+<!-- --8<-- [end:dt-binding] -->
