@@ -1,6 +1,6 @@
 # Wi-Fi Firmware Installation
 
-This page applies to the "Native Build from Source" and "Cross-Compilation from Source" methods. For Bluetooth firmware, refer to [Bluetooth Software Integration](../bluetooth/software-integration.md#firmware-installation-for-bluetooth).
+This page applies to the "Native Build from Source" and "Cross-Compilation from Source" methods. For Bluetooth firmware, refer to [Bluetooth Firmware Installation](../bluetooth/firmware-installation.md).
 
 ## Deploy Firmware Files
 

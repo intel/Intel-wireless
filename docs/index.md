@@ -26,7 +26,8 @@ Intel also provides a Wi-Fi backport driver that supports multiple kernel versio
 ## Quick Links
 
 - [Hardware Considerations](getting-started/hardware-requirements.md) — PCIe Root Complex considerations for Wi-Fi
-- [Wi-Fi Integration](build/index.md) — Native build or cross-compilation from source
+- [Wi-Fi Integration](build/index.md) — Wi-Fi software stack and hardware integration
+- [Wi-Fi Driver Integration](build/driver/index.md) — Native build or cross-compilation from source
 - [Wi-Fi Firmware Installation](firmware/installation.md) — Deploy Wi-Fi firmware to target
 - [Bluetooth Integration](bluetooth/index.md) — Bluetooth driver, firmware, and BlueZ
 - [Platform Guides](platforms/jetson/index.md) — NVIDIA Jetson

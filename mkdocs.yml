@@ -68,12 +68,15 @@ nav:
   - Hardware Considerations: getting-started/hardware-requirements.md
   - Wi-Fi Integration:
     - Overview: build/index.md
-    - Native Build from Source: build/native-build.md
-    - Cross-Compilation: build/cross-compile.md
+    - Driver Integration:
+      - Overview: build/driver/index.md
+      - Native Build: build/native-build.md
+      - Cross-Compilation: build/cross-compile.md
     - Firmware Installation: firmware/installation.md
   - Bluetooth Integration:
     - Overview: bluetooth/index.md
-    - Software Integration: bluetooth/software-integration.md
+    - Driver Integration: bluetooth/driver-integration.md
+    - Firmware Installation: bluetooth/firmware-installation.md
   - Platform-Specific Guidance:
     - NVIDIA Jetson: platforms/jetson/index.md
   - Wi-Fi Configuration: configuration/index.md

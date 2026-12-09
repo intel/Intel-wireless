@@ -59,4 +59,11 @@ The following table lists the USB product IDs for the Bluetooth function of the 
 
 ### Software Integration Phase
 
-For the Bluetooth driver, firmware, and BlueZ integration steps, refer to [Bluetooth Software Integration](software-integration.md).
+This phase describes how to integrate Intel® Bluetooth software components—including Linux kernel drivers and firmware—into a non-x86 platform:
+
+1. [Driver Integration](driver-integration.md) — configure the platform kernel for Intel® Bluetooth.
+2. [Firmware Installation](firmware-installation.md) — deploy the Bluetooth firmware files to the target.
+
+### Bluetooth Daemon and Tool Integration
+
+BlueZ is the official Linux Bluetooth protocol stack. It is maintained by the open-source community and is not distributed or supported as part of the Intel® software package. BlueZ is typically included in the Linux distribution or in the board support package (BSP) provided by the platform SoC vendor. For more information, visit [github.com/bluez](https://github.com/bluez).
