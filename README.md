@@ -36,7 +36,9 @@ Intel-wireless/
 │   └── releases/                  # Release notes per signed build
 ├── patches/                       # Platform-specific patches (planned)
 ├── mkdocs.yml                     # MkDocs site configuration
-└── .github/workflows/             # CI/CD for GitHub Pages
+├── doc-source.yml                 # Applied guidance document revision (not published)
+├── .github/workflows/             # CI/CD for GitHub Pages
+└── .github/skills/                # Copilot agent skill: update site from document
 ```
 
 ## Building the Documentation Locally
@@ -47,6 +49,10 @@ mkdocs serve
 ```
 
 Then open [http://localhost:8000/Intel-wireless/](http://localhost:8000/Intel-wireless/) in your browser.
+
+## Updating the Site from a New Document Revision
+
+Maintainers update the site from new revisions of the integration guidance document with the `update-site-from-doc` agent skill in [.github/skills/update-site-from-doc](.github/skills/update-site-from-doc/SKILL.md). Open this repository in VS Code and type `/update-site-from-doc` in Copilot Chat. The skill applies only the changes between the last applied revision (recorded in `doc-source.yml`) and the new one, and produces an offline review zip with `CHANGES.html` before any PR is opened.
 
 ## Contributing
 
