@@ -1,9 +1,9 @@
-# Intel® Wi-Fi Integration Guide for Non-x86 Platforms
+# Intel® Wireless Integration Guide for Non-x86 Platforms
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://intel.github.io/Intel-wireless/)
 
-This repository provides documentation, patches, and integration guidance for enabling Intel® Wi-Fi modules on non-x86 platforms (ARM, RISC-V). It is intended for system architects and software engineers integrating Intel® Wi-Fi into embedded and SoC-based systems.
+This repository provides documentation, patches, and integration guidance for enabling Intel® wireless modules (Wi-Fi and Bluetooth) on non-x86 platforms (ARM, RISC-V). It is intended for system architects and software engineers integrating Intel® wireless modules into embedded and SoC-based systems.
 
 ## 📖 Documentation
 
@@ -11,12 +11,13 @@ Full documentation is available at: **[intel.github.io/Intel-wireless](https://i
 
 ## Topics Covered
 
-- **Hardware Requirements** — PCIe Root Complex considerations (MSI-X, de-emphasis, relaxed ordering, tags, No Snoop)
-- **Driver Build Methods** — Native build from source and cross-compilation
-- **Firmware Installation** — Deploying `*.ucode` and `*.pnvm` files to the target
-- **Platform-Specific Guidance** — NVIDIA Jetson (Orin, Thor), Canonical Ubuntu (DKMS)
+- **Hardware Considerations** — PCIe Root Complex considerations for Wi-Fi (MSI-X, de-emphasis, relaxed ordering, tags, No Snoop)
+- **Wi-Fi Driver Build Methods** — Native build from source and cross-compilation
+- **Wi-Fi Firmware Installation** — Deploying `*.ucode` and `*.pnvm` files to the target
+- **Bluetooth Integration** — Kernel driver configuration, firmware (`*.sfi`, `*.ddc`), BlueZ
+- **Platform-Specific Guidance** — NVIDIA Jetson (Orin, Thor)
 - **Wi-Fi Configuration** — UEFI variables, ACPI methods, Device Tree
-- **Troubleshooting** — Driver and firmware log collection, FAQ
+- **Troubleshooting** — Wi-Fi and Bluetooth log collection, FAQ
 
 ## Repository Structure
 
@@ -24,12 +25,12 @@ Full documentation is available at: **[intel.github.io/Intel-wireless](https://i
 Intel-wireless/
 ├── docs/                          # Documentation source (Markdown)
 │   ├── index.md                   # Home page
-│   ├── getting-started/           # Hardware requirements
-│   ├── build/                     # Integration guide, native build, cross-compilation
-│   ├── firmware/                  # Firmware installation
+│   ├── getting-started/           # Hardware considerations
+│   ├── build/                     # Wi-Fi integration, native build, cross-compilation
+│   ├── firmware/                  # Wi-Fi firmware installation
+│   ├── bluetooth/                 # Bluetooth integration
 │   ├── platforms/                 # Platform-specific guides
-│   │   ├── jetson/                #   NVIDIA Jetson specifics
-│   │   └── canonical-ubuntu.md    #   DKMS-based installation
+│   │   └── jetson/                #   NVIDIA Jetson specifics
 │   ├── configuration/             # Wi-Fi configuration settings
 │   ├── troubleshooting/           # Debugging, log collection, FAQ
 │   └── releases/                  # Release notes per signed build

@@ -2,10 +2,6 @@
 
 This guide covers Intel® Wi-Fi integration on NVIDIA Jetson platforms (AGX Orin, Orin Nano, Thor) running JetPack.
 
-## Recommended: DKMS Installation
-
-For Jetson platforms running Canonical Ubuntu (JetPack 5.x or 6.x), the DKMS-based installation is the recommended approach. Follow the instructions in [Canonical Ubuntu](../canonical-ubuntu.md).
-
 ## Cross-Compilation for Jetson
 
 If building from source on an x86 host for Jetson, refer to the [Cross-Compilation](../../build/cross-compile.md) guide. The following Jetson‑specific details apply.
@@ -38,4 +34,4 @@ find . -name "*.ko" | xargs cp -t <jetson rootfs>/lib/modules/<kernel version>/e
 depmod -a -b <jetson rootfs> <kernel version>
 ```
 
-For firmware installation, refer to the [Firmware Installation](../../firmware/installation.md) page.
+For firmware installation, refer to the [Wi-Fi Firmware Installation](../../firmware/installation.md) page.

@@ -6,7 +6,7 @@ On non-x86 platforms, building the driver natively may not be practical due to l
 
 Before building out-of-tree modules, the target platform's kernel source must be configured and minimally prepared on the host. This generates the headers, build scripts, and `Module.symvers` required for external module compilation. Contact the SoC/platform vendor to understand the necessary steps for kernel preparation.
 
-The following are example commands for NVIDIA Jetson platforms — Orin/Thor platforms:
+The following commands illustrate kernel preparation for an NVIDIA Jetson Orin or Thor platform:
 
 ```bash
 make ARCH=<arch> CROSS_COMPILE=<path to toolchain prefix> tegra_defconfig
@@ -29,13 +29,13 @@ make ARCH=<arch> KLIB_BUILD=<path to the kernel source> CROSS_COMPILE=<path to t
 
 Where:
 
-- `<arch>` — the symbol for the target processor. For example: `arm64`.
-- `<path to the kernel source>` — path to Linux kernel source.
-- `<path to toolchain>` — path and cross compile prefix in toolchain.
+- `<arch>` — Target processor architecture, such as `arm64`.
+- `<path to the kernel source>` — Path to the prepared target kernel source tree.
+- `<path to toolchain>` — Path and prefix for the target cross-compilation toolchain.
 
 ## Step 3: Deploying Modules to the Target
 
-Locate and copy all Intel® Wi-Fi kernel modules to the target root file system. Use the following commands:
+Locate the generated Intel® Wi-Fi kernel modules, copy them to the target root file system, and update the target module dependency database. Use the following commands:
 
 ```bash
 find . -name "*.ko" | xargs cp -t <target kernel module path>
@@ -50,4 +50,4 @@ Where:
 
 ## Firmware
 
-For firmware installation, refer to the [Firmware Installation](../firmware/installation.md) page.
+For firmware installation, refer to the [Wi-Fi Firmware Installation](../firmware/installation.md) page.

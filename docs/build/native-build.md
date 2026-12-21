@@ -1,6 +1,6 @@
 # Build Method 1: Native Build from Source
 
-This method involves compiling the backport driver from the source directly onto the target platform. It provides more flexibility and is suitable for platforms running a vendor-customized Linux kernel where the DKMS package may not be available.
+This method involves compiling the backport driver from source directly on the target platform. It provides more flexibility and is suitable for platforms running a vendor-customized Linux kernel.
 
 ## Clone and Build
 
@@ -17,7 +17,7 @@ make -j$(nproc)
 
 ## Install
 
-Once the build completes successfully, install the driver modules and update module dependencies by running these commands:
+After the build is completed successfully, install the driver modules and update the module dependency database:
 
 ```bash
 sudo make install
@@ -26,4 +26,4 @@ sudo depmod -a
 
 ## Firmware
 
-For firmware installation, refer to the [Firmware Installation](../firmware/installation.md) page.
+For firmware installation, refer to the [Wi-Fi Firmware Installation](../firmware/installation.md) page.
