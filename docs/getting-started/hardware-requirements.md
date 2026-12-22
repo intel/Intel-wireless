@@ -45,3 +45,5 @@ Intel® Wi-Fi supports only 5-bit tags. Some PCIe root complexes enable 8-bit or
 ### No Snoop Support Limitation
 
 Intel® Wi-Fi 7 BE200 does not support the PCIe No Snoop attribute. Make sure No Snoop is disabled in the PCIe root complex (RC).
+
+Some platforms require a Linux kernel change to disable No Snoop on the root port. For NVIDIA Jetson Thor, refer to [Intel® Wi-Fi 7 BE200 on NVIDIA Jetson Thor](../platforms/jetson/index.md#intel-wi-fi-7-be200-on-nvidia-jetson-thor).

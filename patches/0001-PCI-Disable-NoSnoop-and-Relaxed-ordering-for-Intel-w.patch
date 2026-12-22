@@ -1,0 +1,37 @@
+From d5fd9babb046821de0f0fc2b25b8f45db489fae3 Mon Sep 17 00:00:00 2001
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Date: Wed, 6 May 2026 16:55:19 +0300
+Subject: [PATCH] PCI: Disable NoSnoop and Relaxed ordering for Intel wireless
+ BE200
+
+The Intel wireless BE200 device fails to copy the TLP Attributes from a
+Request to the Completion.
+Since there is no caching involved the device anyway, disable the
+NoSnoop and Relaxed ordering on the root port.
+
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+---
+ drivers/pci/quirks.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 48946cca4be7..06205b588a69 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -4676,6 +4676,13 @@ static void quirk_chelsio_T5_disable_root_port_attributes(struct pci_dev *pdev)
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_CHELSIO, PCI_ANY_ID,
+ 			 quirk_chelsio_T5_disable_root_port_attributes);
+ 
++/*
++ * The Intel wireless BE200 fails to copy TLP Attributes from a Request to the
++ * Completion it generates.
++ */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x272b,
++			 quirk_disable_root_port_attributes);
++
+ /*
+  * pci_acs_ctrl_enabled - compare desired ACS controls with those provided
+  *			  by a device
+-- 
+2.54.0
+
