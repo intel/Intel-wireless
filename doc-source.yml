@@ -1,0 +1,76 @@
+# Revision of the integration guidance document applied to this site.
+# Maintained by the update-site-from-doc skill (.github/skills/update-site-from-doc).
+# Not published: MkDocs only builds docs/.
+# This repository is public: record names, hashes and neutral notes only,
+# never document content, NDA references or internal information.
+
+document: "Guidance for Integrating Intel® Wireless into Non-x86 Platforms (Application Note)"
+
+current:
+  revision: V1P2
+  file: "Non-NDA-Guidance for Integrating Intel® Wireless into Non-x86 Platform_V1P2.docx"
+  sha256: 77b8c8018bcb4e399194ae34b44a7f2e798e41fb06daf71355988aaa01dcf037
+  applied: 2026-12-21
+  pr: 4
+
+history:
+  - revision: V1P0 (reviewed)
+    file: "Non-NDA-Guidance for Integrating Intel® Wi-Fi to Non-x86 Platform_V1P0_reviewed.docx"
+    sha256: e17c6757050b3aac9feb78eec671a13d7b956d2274e0a28f4b78538d76bc7af2
+    applied: 2026-07-23
+
+# Where each document section is published. Match by section title, not number.
+section_map:
+  - doc: "Introduction (Hardware Support Scope, Software Support Scope)"
+    site: docs/index.md
+  - doc: "Hardware Consideration (PCIe Root Complex Considerations for Wi-Fi)"
+    site: docs/getting-started/hardware-requirements.md
+  - doc: "About Wireless Driver and Firmware"
+    site: docs/index.md
+  - doc: "Wi-Fi Software Stack; Intel Wi-Fi Integration > Hardware Integration Phase"
+    site: docs/build/index.md
+  - doc: "Intel Wi-Fi Integration > Software Integration Phase; Install Prerequisites"
+    site: docs/build/driver/index.md
+  - doc: "Build Method 1 - Native Build from Source"
+    site: docs/build/native-build.md
+  - doc: "Build Method 2 - Cross-Compile from Source"
+    site: docs/build/cross-compile.md
+  - doc: "Firmware Installation for Wi-Fi"
+    site: docs/firmware/installation.md
+  - doc: "Bluetooth Software Stack; Intel Bluetooth Integration > Hardware Integration Phase; Bluetooth Daemon and Tool Integration"
+    site: docs/bluetooth/index.md
+  - doc: "Intel Bluetooth Integration > Integrate the Bluetooth Driver"
+    site: docs/bluetooth/driver-integration.md
+  - doc: "Intel Bluetooth Integration > Firmware Installation for Bluetooth"
+    site: docs/bluetooth/firmware-installation.md
+  - doc: "Guidance for Wi-Fi Configuration Enablement"
+    site: docs/configuration/index.md
+  - doc: "Guidance for Debugging"
+    site: docs/troubleshooting/index.md
+  - doc: "Appendix > Frequently Asked Questions (FAQ)"
+    site: docs/troubleshooting/faq.md
+
+# Site-only pages with no document counterpart. Do not remove them because the
+# document lacks them.
+site_only:
+  - docs/platforms/jetson/index.md
+  - docs/releases/
+  - includes/release.md
+
+# Intentional differences between the site and the document. Keep them unless
+# the reviewer decides otherwise during an update.
+deviations:
+  - "Release branch: pages use the includes/release.md snippets (current Core release); document example branches are not copied."
+  - "Wi-Fi Configuration: the Device Tree binding reference is a link, kept in the includes/release.md dt-binding snippet."
+  - "Hardware Considerations: the Disable No Snoop row shows a dash for AX210 and a check mark for BE200 (empty in the document)."
+  - "Home: the scope sentence does not list certification (no certification content is published)."
+  - "Hardware Considerations: extra line advising to consult the SoC/platform vendor about the PCIe root complex."
+  - "Wi-Fi Integration: tool table with links to wireless.docs.kernel.org."
+  - "FAQ: question wording edited for clarity."
+  - "Structure: document chapters are split into separate pages (see section_map); section numbers and cross-references become links."
+  - "Site-only additions for Intel Wi-Fi 7 BE200 on NVIDIA Jetson Thor: FAQ entry, Hardware Considerations No Snoop pointer, and patches/ (PCI quirk)."
+
+# Questions raised during review that were deliberately left unchanged.
+open_items:
+  - "Debugging Guide: Bluetooth driver log procedure kept as in the document; confirm with the author whether dynamic debug is needed."
+  - "Wi-Fi Configuration: confirm with the driver team which configuration methods work on non-x86 platforms with the current Core release (Device Tree build option, BE200-only Device Tree support, UEFI variables without ACPI)."
