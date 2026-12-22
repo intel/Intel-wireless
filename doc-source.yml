@@ -68,6 +68,7 @@ deviations:
   - "Wi-Fi Integration: tool table with links to wireless.docs.kernel.org."
   - "FAQ: question wording edited for clarity."
   - "Structure: document chapters are split into separate pages (see section_map); section numbers and cross-references become links."
+  - "Site-only additions for Intel Wi-Fi 7 BE200 on NVIDIA Jetson Thor: FAQ entry, Hardware Considerations No Snoop pointer, and patches/ (PCI quirk)."
 
 # Questions raised during review that were deliberately left unchanged.
 open_items:
