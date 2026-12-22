@@ -34,7 +34,7 @@ Intel-wireless/
 │   ├── configuration/             # Wi-Fi configuration settings
 │   ├── troubleshooting/           # Debugging, log collection, FAQ
 │   └── releases/                  # Release notes per signed build
-├── patches/                       # Platform-specific patches (planned)
+├── patches/                       # Patches not yet upstream (GPL-2.0-only)
 ├── mkdocs.yml                     # MkDocs site configuration
 └── .github/workflows/             # CI/CD for GitHub Pages
 ```

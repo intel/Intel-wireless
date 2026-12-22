@@ -9,3 +9,7 @@ unset CC CXX LD CFLAGS CXXFLAGS LDFLAGS
 ```
 
 Then re-run the build commands.
+
+## Q: On NVIDIA Jetson Thor, why does the driver fail with `HW_REV=0xFFFFFFFF, PCI issues?` and a `MalfTLP` error?
+
+The kernel does not disable PCIe No Snoop and Relaxed Ordering on the root port above the Intel® Wi-Fi 7 BE200 module. The root port rejects the completions returned by the module, and the PCIe link remains down until the system is rebooted. Apply the kernel change described in [Intel® Wi-Fi 7 BE200 on NVIDIA Jetson Thor](../platforms/jetson/index.md#intel-wi-fi-7-be200-on-nvidia-jetson-thor).
